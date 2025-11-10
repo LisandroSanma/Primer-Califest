@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calíope - Mi primer añito 🌸</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fef6f9, #e0f7f5);
+      text-align: center;
+      position: relative;
+      transition: background 2s ease;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      color: #444;
+      font-size: 2em;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      animation: pulse 2.5s infinite;
+      margin: 15px 0;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 90%;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .buttons button {
+      background: linear-gradient(90deg, #6cc8a2, #57b48c);
+      border: none;
+      color: #fff;
+      font-size: 1em;
+      padding: 12px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .buttons button:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 15px;
+    }
+
+    /* 🌸 FLORES Y HOJAS ANIMADAS */
+    .petal, .leaf {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.9;
+      pointer-events: none;
+      animation: float 10s linear infinite;
+    }
+
+    .petal {
+      background: radial-gradient(circle, #ffb6c1 0%, #ff69b4 80%);
+      width: 15px;
+      height: 15px;
+    }
+
+    .leaf {
+      background: radial-gradient(circle, #a8e6cf 0%, #56ab2f 90%);
+      width: 18px;
+      height: 12px;
+    }
+
+    /* ✨ DESTELLOS PASTELES */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: sparkle 2s ease-out forwards;
+      pointer-events: none;
+      box-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+    }
+
+    /* MENSAJE FINAL */
+    #mensajeFinal {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.6em;
+      color: #ff69b4;
+      background: rgba(255,255,255,0.85);
+      padding: 15px 25px;
+      border-radius: 15px;
+      opacity: 0;
+      pointer-events: none;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      z-index: 1000;
+      transition: opacity 1s ease;
+    }
+
+    /* ANIMACIONES */
+    @keyframes sparkle {0%{transform:scale(0.5);opacity:1}100%{transform:scale(2.5);opacity:0}}
+    @keyframes float {0%{transform:translateY(100vh) rotate(0deg);opacity:1}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+    @keyframes fadeIn {from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse {0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+    @keyframes spin {from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.2)}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💌 ¡Te esperamos en mi Califest! 💫</h1>
+
+    <!-- FOTO -->
+    <img src="foto_bebe.jpg" id="fotoBebe" alt="Foto de la bebé">
+
+    <!-- TEXTO PERSONALIZADO -->
+    <p>👶 Soy la bebé más guarachera y si no me creés...<br> ¡tocá mi foto! 💃🎶</p>
+
+    <!-- BOTONES -->
+    <div class="buttons">
+      <button onclick="window.open('https://maps.google.com/?q=-34.8557038,-58.3888914','_blank')">📍 Cómo llegar</button>
+      <button onclick="window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumple+de+Cal%C3%ADope&dates=20251206T160000Z/20251206T190000Z&details=Primer+añito&location=Tano+Eventos','_blank')">📅 Guardar fecha</button>
+      <button onclick="window.open('https://wa.me/5491156637770?text=Confirmo%20asistencia%20al%20cumple%20de%20Cal%C3%ADope','_blank')">💬 Confirmar asistencia</button>
+    </div>
+
+    <footer>Con cariño, Familia Arce 🌷</footer>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="musica" preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <!-- MENSAJE FINAL -->
+  <div id="mensajeFinal">¡Nos vemos en la Califest! 🎂💚</div>
+
+  <script>
+    // FLORES Y HOJAS
+    const total = 25;
+    for(let i=0;i<total;i++){
+      const el=document.createElement('div');
+      const isFlower=Math.random()>0.5;
+      el.classList.add(isFlower?'petal':'leaf');
+      el.style.left=Math.random()*100+'vw';
+      el.style.animationDuration=8+Math.random()*6+'s';
+      el.style.animationDelay=Math.random()*5+'s';
+      document.body.appendChild(el);
+    }
+
+    // MÚSICA, DESTELLOS Y MENSAJE
+    const foto=document.getElementById('fotoBebe');
+    const music=document.getElementById('musica');
+    const mensaje=document.getElementById('mensajeFinal');
+
+    foto.addEventListener('click',()=>{
+      music.play();
+      foto.style.animation='spin 3s linear';
+      setTimeout(()=>foto.style.animation='pulse 2.5s infinite',3000);
+
+      document.body.style.background='radial-gradient(circle at center, #fff7fa, #e4fff3, #e8f0ff)';
+
+      const colors=['#ffb6c1','#ffd6f9','#c3f8e5','#cde8ff','#f5e1ff'];
+      for(let i=0;i<35;i++){
+        const sparkle=document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.left=Math.random()*100+'vw';
+        sparkle.style.top=Math.random()*100+'vh';
+        sparkle.style.animationDelay=(Math.random()*1.5)+'s';
+        sparkle.style.color=colors[Math.floor(Math.random()*colors.length)];
+        document.body.appendChild(sparkle);
+        setTimeout(()=>sparkle.remove(),2000);
+      }
+
+      // Mensaje final
+      mensaje.style.opacity=1;
+      setTimeout(()=>mensaje.style.opacity=0,5000);
+    });
+
+    music.addEventListener('ended',()=>{
+      mensaje.style.opacity=1;
+      setTimeout(()=>mensaje.style.opacity=0,5000);
+    });
+  </script>
+</body>
+</html>
